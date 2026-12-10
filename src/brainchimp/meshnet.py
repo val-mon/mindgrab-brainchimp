@@ -183,7 +183,7 @@ def predict(net, volume):
 if __name__ == "__main__":
     print("[INFO](main): loading mindgrab")
     model = MeshNet(1, 2, 15, "data/mindgrab/model.json")
-    state = torch.load("data/mindgrab/model.pth", map_location="cpu", weights_only=True)
+    state = torch.load("data/mindgrab_finetuned/final_model/final.pth", map_location="cpu", weights_only=True)
     model.load_state_dict(state, strict=True)
 
     print("[INFO](main): computing mask")
