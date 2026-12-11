@@ -48,12 +48,12 @@ FILES = {
         (
             "nmt/tpl-NMT31Sym_res-1_desc-brain_mask.nii.gz",
             f"{_NMT}/tpl-NMT31Sym_res-1_desc-brain_mask.nii.gz",
-            "e2013fa4a493124f0c8c1bf74cba4be836ee815e0740e38f417ebf696aaca85d",
+            "01c5fd9b4549a7c4e25f462a51e616d01e9e305b85476d17ba21024cb6f9af32",
         ),
         (
             "nmt/tpl-NMT31Sym_res-1_T1w.nii.gz",
             f"{_NMT}/tpl-NMT31Sym_res-1_T1w.nii.gz",
-            "3ed1ec95df5b05de55f6a2e4a3e44e7395aff372ee36a74f31c614cd816ca9d3",
+            "3f959e4de0b04d237f3bbff1aeea97b4699128677467b4a937cf7b4aaa798664",
         ),
     ],
 }
