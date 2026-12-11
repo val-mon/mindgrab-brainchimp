@@ -156,8 +156,8 @@ def normalize(img_data, qmin=0.02, qmax=0.98, eps=1e-3):
     return img_data
 
 
-def predict(net, volume):
-    conformed = conform(img=volume, scale=1, order=1)
+def predict(net, volume, scale=1, showdevice=False):
+    conformed = conform(img=volume, scale=scale, order=1)
 
     data = normalize(conformed.get_fdata())
     device = (
@@ -166,7 +166,8 @@ def predict(net, volume):
     X = torch.from_numpy(data).unsqueeze(0).unsqueeze(0).to(device)
     net = net.to(device)
 
-    print(f"[INFO](predict): device = {device}")
+    if showdevice:
+        print(f"[INFO](predict): device = {device}")
     net.eval()
     with torch.inference_mode():
         if device in ["mps", "cuda"]:
@@ -177,7 +178,7 @@ def predict(net, volume):
 
     labels = np.asarray((labels == 1), dtype=np.uint8)
     mask = nib.Nifti1Image(labels, conformed.affine)
-    return unconform(mask, volume, scale=1)
+    return unconform(mask, volume, scale=scale)
 
 
 if __name__ == "__main__":
