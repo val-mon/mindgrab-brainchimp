@@ -106,7 +106,7 @@ if __name__ == "__main__":
     usage:
         mindgrab-s2.6   : `python -m brainchimp.evaluate`
         mindgrab-s1.0   : `python -m brainchimp.evaluate --system mindgrab-s1.0 --scale 1.0`
-        finetuned-s2.6  : `python -m brainchimp.evaluate --system finetuned-s2.6 --weights data/mindgrab_finetuned/final_model/final.pth`
+        finetuned-s2.6  : `python -m brainchimp.evaluate --system finetuned-s2.6 --weights data/mindgrab_finetuned/v1.0.0/best.pth`
     """
 
     parser = argparse.ArgumentParser()
@@ -115,7 +115,7 @@ if __name__ == "__main__":
     parser.add_argument("--scale", type=float, default=2.6)
     args = parser.parse_args()
 
-    df = pl.read_parquet("data/complete_dataset.parquet")[:]
+    df = pl.read_parquet("data/train.parquet")[:]
     df_testsite = df.filter(df["site"] == "ion")
 
     output_dir = OUTPUTS / args.system
